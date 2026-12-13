@@ -15,16 +15,16 @@
       "state": "preparing",
       "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0",
       "source": {
-        "revision": "47581ba2b8ec8254b974d4aecf9280b7382bbf68",
+        "revision": "32751207344a1e11684acefcebeaa4054f013bee",
         "path": "README.md",
-        "sha256": "e5cffe537d4cfbdd0690d5e9b7aff287001a15dfcaaf8b3409675c425218c6a3",
+        "sha256": "a15887f47295e2da0923251f1cadf8a95371fd7323cdd6f7029199c286082e14",
         "authors": [
           "Rodolphe Garbit",
           "Slim Mustapha",
           "Kilian Raschel"
         ],
         "locator": "Section 6.2, Conjecture 27 on printed page 34 and Table 3 on printed page 35.",
-        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and Julien Duraj for asymptotic estimates in the interior-minimum case."
+        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and J. Duraj for asymptotic estimates in the interior-minimum case."
       },
       "reading": {
         "en": {
