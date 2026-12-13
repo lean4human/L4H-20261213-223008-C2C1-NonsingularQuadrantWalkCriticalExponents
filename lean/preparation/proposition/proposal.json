@@ -1,0 +1,167 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every nonsingular quadrant step set with positive step weights satisfy the six-case critical-exponent classification in Conjecture 27 and Table 3?",
+      "id": "scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, nonsingular S →\n    ∀ w : Step → ℝ, (∀ s ∈ S, 0 < w s) →\n      ∃ critical minimum : Point,\n        0 < critical.1 ∧ 0 < critical.2 ∧ logGradient S w critical = (0, 0) ∧\n        inMinimizationCone minimum ∧\n        (∀ p : Point, inMinimizationCone p → inventory S w minimum ≤ inventory S w p) ∧\n        tableThree S w critical minimum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S\\subset\\mathbb{Z}^2$ be a finite step set. Nonsingularity means that $S$ is contained in no closed half-plane through the origin. Assign an arbitrary weight $w_{u,v}>0$ to each step $(u,v)\\in S$, and let",
+      "id": "steps-and-positive-weights",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, nonsingular S →\n    ∀ w : Step → ℝ, (∀ s ∈ S, 0 < w s) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nonsingularity means that $S$ is contained in no closed half-plane through the origin.",
+      "id": "nonsingularity",
+      "lean_fragment": "private def nonsingular (S : Finset Step) : Prop :=\n  ∀ u v : ℝ, (u ≠ 0 ∨ v ≠ 0) →\n    ∃ s ∈ S, u * (s.1 : ℝ) + v * (s.2 : ℝ) < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assign an arbitrary weight $w_{u,v}>0$ to each step $(u,v)\\in S$, and let\n$$I(x,y)=\\sum_{(u,v)\\in S}w_{u,v}x^u y^v,\\qquad x,y>0.$$",
+      "id": "inventory",
+      "lean_fragment": "private noncomputable def moment (S : Finset Step) (w factor : Step → ℝ) (p : Point) : ℝ :=\n  ∑ s ∈ S, w s * p.1 ^ s.1 * p.2 ^ s.2 * factor s\n\nprivate noncomputable def inventory (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  moment S w (fun _ => 1) p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each walk starts at $(0,0)$, uses steps in $S$ and has every vertex in $\\mathbb{Z}_{\\ge 0}^2$. Its weight is the product of its step weights. The total weight $q_n=[t^n]Q(1,1;t)$ sums over all such walks of length $n$, with arbitrary endpoint in the quadrant.",
+      "id": "walk-total",
+      "lean_fragment": "private noncomputable def walkTotal (S : Finset Step) (w : Step → ℝ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → {s : Step // s ∈ S},\n    let vertices := (List.ofFn f).scanl\n      (fun (p : Step) s => (p.1 + s.val.1, p.2 + s.val.2)) (0, 0)\n    if ∀ p ∈ vertices, 0 ≤ p.1 ∧ 0 ≤ p.2 then\n      ∏ k : Fin n, w (f k).val\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P=(x^*,y^*)$ minimize the weighted step inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$ and $(g_x,g_y)=\\nabla I(P)$.",
+      "id": "minimum-and-rate",
+      "lean_fragment": "      ∃ critical minimum : Point,\n        0 < critical.1 ∧ 0 < critical.2 ∧ logGradient S w critical = (0, 0) ∧\n        inMinimizationCone minimum ∧\n        (∀ p : Point, inMinimizationCone p → inventory S w minimum ≤ inventory S w p) ∧\n        tableThree S w critical minimum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(g_x,g_y)=\\nabla I(P)$.",
+      "id": "gradient-signs",
+      "lean_fragment": "/-- In positive coordinates, each logarithmic derivative has the sign of the ordinary derivative. -/\nprivate noncomputable def logGradient (S : Finset Step) (w : Step → ℝ) (p : Point) : Point :=\n  (moment S w (fun s => (s.1 : ℝ)) p, moment S w (fun s => (s.2 : ℝ)) p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(x_s,y_s)$ be the unique positive critical point of $I$.",
+      "id": "positive-critical-point",
+      "lean_fragment": "      ∃ critical minimum : Point,\n        0 < critical.1 ∧ 0 < critical.2 ∧ logGradient S w critical = (0, 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $p_1=\\pi/\\arccos(-c)$, with the covariance factor\n$$c=\\frac{I_{xy}(x_s,y_s)}{\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}}.$$",
+      "id": "covariance-and-cone-exponent",
+      "lean_fragment": "/-- At a positive critical point the normalized logarithmic Hessian gives Equation 39. -/\nprivate noncomputable def coneExponent (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  let xx := moment S w (fun s => (s.1 : ℝ) ^ (2 : ℕ)) p\n  let yy := moment S w (fun s => (s.2 : ℝ) ^ (2 : ℕ)) p\n  let xy := moment S w (fun s => (s.1 : ℝ) * (s.2 : ℝ)) p\n  Real.pi / Real.arccos (-(xy / Real.sqrt (xx * yy)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\asymp$ means bounds above and below by positive constant multiples for all sufficiently large $n$. The constants may depend on the step set and its weights.",
+      "id": "asymptotic-order",
+      "lean_fragment": "private def hasGrowth (q : ℕ → ℝ) (ρ α : ℝ) : Prop :=\n  0 < ρ ∧ ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 < n →\n      lower * (ρ ^ n * Real.rpow (n : ℝ) (-α)) ≤ q n ∧\n      q n ≤ upper * (ρ ^ n * Real.rpow (n : ℝ) (-α))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Balanced. If $P=(1,1)$ and both gradient coordinates vanish, then $\\alpha=p_1/2$.",
+      "id": "balanced",
+      "lean_fragment": "  (corner ∧ zero ∧ growth (p₁ / 2)) ∨             -- balanced",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Axial. If $P=(1,1)$ and one gradient coordinate is zero and the other is positive, then $\\alpha=1/2$.",
+      "id": "axial",
+      "lean_fragment": "  (corner ∧ onePositive ∧ growth (1 / 2)) ∨        -- axial",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Free. If $P=(1,1)$ and both gradient coordinates are positive, then $\\alpha=0$.",
+      "id": "free",
+      "lean_fragment": "  (corner ∧ twoPositive ∧ growth 0) ∨             -- free",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Transitional. If exactly one coordinate of $P$ equals $1$ and both gradient coordinates vanish, then $\\alpha=p_1/2+1$.",
+      "id": "transitional",
+      "lean_fragment": "  (edge ∧ zero ∧ growth (p₁ / 2 + 1)) ∨           -- transitional",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Directed. If exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero and the other is positive, then $\\alpha=3/2$.",
+      "id": "directed",
+      "lean_fragment": "  (edge ∧ onePositive ∧ growth (3 / 2)) ∨         -- directed",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Reluctant. If both coordinates of $P$ exceed $1$ and both gradient coordinates vanish, then $\\alpha=p_1+1$.",
+      "id": "reluctant",
+      "lean_fragment": "  (interior ∧ zero ∧ growth (p₁ + 1))             -- reluctant",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d96772d1532d872d83c123b732c19605d5bba54a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses weighted enumeration from the origin and puts all six entries of the classification into one proposition. It uses derivatives in logarithmic coordinates and expresses the growth order by eventual positive upper and lower constant multiples.",
+      "credit": "Rodolphe Garbit, Slim Mustapha and Kilian Raschel are the proposers named by Julien Courtiel, Stephen Melczer, Marni Mishna and Kilian Raschel in their published quadrant restatement. The latter authors prove the centrally weighted Gouyou–Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential rate and J. Duraj for asymptotic estimates in the interior-minimum case.",
+      "motivation": "The count of walks that stay in a quadrant can have the same exponential rate across different types of drift while differing by a power of the length. The conjecture links that power to the location and gradient of a minimum of the weighted step inventory.",
+      "statement": "Does every nonsingular quadrant step set with positive step weights satisfy the six-case critical-exponent classification in Conjecture 27 and Table 3?\n\nLet $P=(x^*,y^*)$ minimize the weighted step inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$ and $(g_x,g_y)=\\nabla I(P)$. Let $(x_s,y_s)$ be the unique positive critical point of $I$. Set $p_1=\\pi/\\arccos(-c)$, with the covariance factor\n$$c=\\frac{I_{xy}(x_s,y_s)}{\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}}.$$\nThe conjecture asserts $q_n\\asymp \\rho^n n^{-\\alpha}$ with the following values of $\\alpha$.\n\n- Balanced. If $P=(1,1)$ and both gradient coordinates vanish, then $\\alpha=p_1/2$.\n- Axial. If $P=(1,1)$ and one gradient coordinate is zero and the other is positive, then $\\alpha=1/2$.\n- Free. If $P=(1,1)$ and both gradient coordinates are positive, then $\\alpha=0$.\n- Transitional. If exactly one coordinate of $P$ equals $1$ and both gradient coordinates vanish, then $\\alpha=p_1/2+1$.\n- Directed. If exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero and the other is positive, then $\\alpha=3/2$.\n- Reluctant. If both coordinates of $P$ exceed $1$ and both gradient coordinates vanish, then $\\alpha=p_1+1$.\n\nHere $\\asymp$ means bounds above and below by positive constant multiples for all sufficiently large $n$. The constants may depend on the step set and its weights.",
+      "title": "Garbit, Mustapha, and Raschel’s conjecture on critical exponents of nonsingular quadrant walks"
+    },
+    "zh": {
+      "contribution": "Lean 陈述定义了从原点出发的象限格路总权重，并把表格的六类放在同一命题里。它用对数坐标求导，并用充分大长度上的正的常数倍上下界表达增长阶。",
+      "credit": "Rodolphe Garbit、Slim Mustapha 和 Kilian Raschel 是 Julien Courtiel、Stephen Melczer、Marni Mishna 和 Kilian Raschel 在象限重述中署名的提出者。转述论文证明了中心加权 Gouyou–Beauchamps 情形。备注 28 将指数增长率归功于 Garbit 和 Raschel，将内部最小点情形的渐近估计归功于 J. Duraj。",
+      "motivation": "象限格路的总权重在不同漂移类型中可能具有相同的指数增长率，却带有不同的长度幂次。猜想用加权步多项式最小点的位置和梯度预测这一幂次。",
+      "statement": "任意非奇异象限步集配以正步权时，是否都满足猜想 27 和表 3 所给的六类临界指数？\n\n设 $P=(x^*,y^*)$ 是加权步多项式 $I$ 在 $[1,\\infty)^2$ 上的最小点，记 $\\rho=I(P)$ 及 $(g_x,g_y)=\\nabla I(P)$。设 $(x_s,y_s)$ 是 $I$ 的唯一正临界点。令 $p_1=\\pi/\\arccos(-c)$，其中协方差系数为\n$$c=\\frac{I_{xy}(x_s,y_s)}{\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}}.$$\n猜想断言 $q_n\\asymp \\rho^n n^{-\\alpha}$，其中 $\\alpha$ 按下列六类确定。\n\n- 平衡型。若 $P=(1,1)$ 且两个梯度分量均为零，则 $\\alpha=p_1/2$。\n- 轴向型。若 $P=(1,1)$ 且梯度的一个分量为零、另一个为正，则 $\\alpha=1/2$。\n- 自由型。若 $P=(1,1)$ 且两个梯度分量均为正，则 $\\alpha=0$。\n- 过渡型。若 $P$ 恰有一个坐标等于 $1$ 且两个梯度分量均为零，则 $\\alpha=p_1/2+1$。\n- 定向型。若 $P$ 恰有一个坐标等于 $1$ 且梯度的一个分量为零、另一个为正，则 $\\alpha=3/2$。\n- 受限型。若 $P$ 的两个坐标均大于 $1$ 且两个梯度分量均为零，则 $\\alpha=p_1+1$。\n\n这里 $\\asymp$ 表示对所有充分大的 $n$，存在正的常数倍上下界。界中的常数可以依赖步集及权重。",
+      "title": "Garbit、Mustapha 与 Raschel 关于非奇异象限格路临界指数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-223008-C2C1-NonsingularQuadrantWalkCriticalExponents",
+  "review_scope": {
+    "boundary_cases": "At the corner there are three permitted gradient patterns. On the open edges only the constrained coordinate can have a nonzero derivative. Interior minima have zero gradient. The sequence measures walks with arbitrary quadrant endpoint, and the bounds apply for all sufficiently large positive integers.",
+    "correspondence": {
+      "conclusion": "The six powers of length are one half of the cone exponent, one half, zero, one half of the cone exponent plus one, three halves, and the cone exponent plus one. The common expression for each exponential factor is the inventory at the constrained minimum.",
+      "correspondence": "The eventual two-sided order is the frozen reading of the growth scale in Table 3. The two points in the Lean statement are uniquely determined by strict convexity and coercivity in log coordinates. First-order optimality makes the disjunctive branches mutually exclusive and exhaustive, with every branch equivalent to its table cell.",
+      "definitions": "The finite support and weights define both the coefficient sum and the inventory. The positive critical point, normalized mixed Hessian entry and constrained minimum are the ones in Section 6.2.",
+      "hypotheses": "The stated condition on the step set is nonsingularity. Section 6.2 uses step weights, with central weights treated separately. The source contains no additional explicit nontriviality, first-step or interior-reachability premise for Conjecture 27.",
+      "reviewer": "site-review-l843BJ4xmjdob5G9RSP1fXD92zhuuGnqjBRO7Ljk_cY",
+      "scope": "This is the quadrant version explicitly presented as a specialization in section 6.2. Reference [22] lists Random walks with drift in cones as in preparation in 2016. The supplied source verifies the attribution and the 2017 restatement. Conjecture 29 restricts the same classification to central weights on the 19 small-step models with a finite nonzero orbit sum. Remark 28 and Theorem 1 identify partial results.",
+      "source_statement": "Conjecture 27 (Garbit, Mustapha and Raschel [22]), printed page 34 of arXiv:1609.05839v2. “Suppose that S is a non-singular step set. Then [t^n]Q(1, 1; t) has critical exponent defined by Table 3.” Table 3 is on printed page 35."
+    },
+    "dependencies": "arXiv:1609.05839v2, equations (1), (3), (7) and (39), the definition preceding Theorem 13, the inference on page 26, sections 6.2–6.3 on pages 33–36 and references [16], [22] and [23] on page 40. Remark 28 speaks to the exponential growth and the reluctant case through other work. Its text does not settle the full hypotheses of either external result.",
+    "domains": "Finite subsets of the integer plane, arbitrary positive real weights on support, natural lengths, initial vertex at the origin, endpoints anywhere in the closed lattice quadrant. Both inventory coordinates are positive and its constrained minimum is on the product of the two real rays starting at one.",
+    "nonvacuity": "The four cardinal steps support all six cases by varying the ratios of the positive and negative weights by axis. The literal quantifiers also admit the unit-weight triangle with steps (-1,2), (2,-1), and (-1,-1). Its origin-start count vanishes at every positive length, while the balanced prediction has rate three and exponent three halves.",
+    "preparer": "site-publication-d96772d1532d872d83c123b732c19605d5bba54a",
+    "reviewer": "site-review-l843BJ4xmjdob5G9RSP1fXD92zhuuGnqjBRO7Ljk_cY",
+    "source_sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6",
+    "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rodolphe Garbit",
+      "Slim Mustapha",
+      "Kilian Raschel"
+    ],
+    "locator": "Section 6.2, Conjecture 27 on printed page 34 and Table 3 on printed page 35.",
+    "path": "README.md",
+    "prior_credit": "Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and J. Duraj for asymptotic estimates in the interior-minimum case.",
+    "revision": "d96772d1532d872d83c123b732c19605d5bba54a",
+    "sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6"
+  },
+  "source_digest": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6",
+  "sources": {
+    "README.md": {
+      "sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate abbrev Step := ℤ × ℤ\nprivate abbrev Point := ℝ × ℝ\n\nprivate def nonsingular (S : Finset Step) : Prop :=\n  ∀ u v : ℝ, (u ≠ 0 ∨ v ≠ 0) →\n    ∃ s ∈ S, u * (s.1 : ℝ) + v * (s.2 : ℝ) < 0\n\nprivate noncomputable def moment (S : Finset Step) (w factor : Step → ℝ) (p : Point) : ℝ :=\n  ∑ s ∈ S, w s * p.1 ^ s.1 * p.2 ^ s.2 * factor s\n\nprivate noncomputable def inventory (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  moment S w (fun _ => 1) p\n\n/-- In positive coordinates, each logarithmic derivative has the sign of the ordinary derivative. -/\nprivate noncomputable def logGradient (S : Finset Step) (w : Step → ℝ) (p : Point) : Point :=\n  (moment S w (fun s => (s.1 : ℝ)) p, moment S w (fun s => (s.2 : ℝ)) p)\n\n/-- At a positive critical point the normalized logarithmic Hessian gives Equation 39. -/\nprivate noncomputable def coneExponent (S : Finset Step) (w : Step → ℝ) (p : Point) : ℝ :=\n  let xx := moment S w (fun s => (s.1 : ℝ) ^ (2 : ℕ)) p\n  let yy := moment S w (fun s => (s.2 : ℝ) ^ (2 : ℕ)) p\n  let xy := moment S w (fun s => (s.1 : ℝ) * (s.2 : ℝ)) p\n  Real.pi / Real.arccos (-(xy / Real.sqrt (xx * yy)))\n\nprivate def inMinimizationCone (p : Point) : Prop :=\n  1 ≤ p.1 ∧ 1 ≤ p.2\n\nprivate noncomputable def walkTotal (S : Finset Step) (w : Step → ℝ) (n : ℕ) : ℝ := by\n  classical\n  exact ∑ f : Fin n → {s : Step // s ∈ S},\n    let vertices := (List.ofFn f).scanl\n      (fun (p : Step) s => (p.1 + s.val.1, p.2 + s.val.2)) (0, 0)\n    if ∀ p ∈ vertices, 0 ≤ p.1 ∧ 0 ≤ p.2 then\n      ∏ k : Fin n, w (f k).val\n    else 0\n\n/-- Eventual bounds by positive multiples allow periodic leading factors. -/\nprivate def hasGrowth (q : ℕ → ℝ) (ρ α : ℝ) : Prop :=\n  0 < ρ ∧ ∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 0 < n →\n      lower * (ρ ^ n * Real.rpow (n : ℝ) (-α)) ≤ q n ∧\n      q n ≤ upper * (ρ ^ n * Real.rpow (n : ℝ) (-α))\n\nprivate def tableThree (S : Finset Step) (w : Step → ℝ) (critical minimum : Point) : Prop :=\n  let gradient := logGradient S w minimum\n  let corner := minimum = (1, 1)\n  let edge := (minimum.1 = 1 ∧ 1 < minimum.2) ∨ (1 < minimum.1 ∧ minimum.2 = 1)\n  let interior := 1 < minimum.1 ∧ 1 < minimum.2\n  let zero := gradient = (0, 0)\n  let onePositive := (gradient.1 = 0 ∧ 0 < gradient.2) ∨\n    (0 < gradient.1 ∧ gradient.2 = 0)\n  let twoPositive := 0 < gradient.1 ∧ 0 < gradient.2\n  let p₁ := coneExponent S w critical\n  let growth := hasGrowth (walkTotal S w) (inventory S w minimum)\n  (corner ∧ zero ∧ growth (p₁ / 2)) ∨             -- balanced\n  (corner ∧ onePositive ∧ growth (1 / 2)) ∨        -- axial\n  (corner ∧ twoPositive ∧ growth 0) ∨             -- free\n  (edge ∧ zero ∧ growth (p₁ / 2 + 1)) ∨           -- transitional\n  (edge ∧ onePositive ∧ growth (3 / 2)) ∨         -- directed\n  (interior ∧ zero ∧ growth (p₁ + 1))             -- reluctant\n\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset Step, nonsingular S →\n    ∀ w : Step → ℝ, (∀ s ∈ S, 0 < w s) →\n      ∃ critical minimum : Point,\n        0 < critical.1 ∧ 0 < critical.2 ∧ logGradient S w critical = (0, 0) ∧\n        inMinimizationCone minimum ∧\n        (∀ p : Point, inMinimizationCone p → inventory S w minimum ≤ inventory S w p) ∧\n        tableThree S w critical minimum\n",
+    "state": "preparing",
+    "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0"
+  },
+  "target_id": "proposition"
+}
