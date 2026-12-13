@@ -36,7 +36,11 @@ Location: Section 6.2, Conjecture 27 on printed page 34 and Table 3 on printed p
 
 Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and J. Duraj for asymptotic estimates in the interior-minimum case.
 
-Previous manuscript commit: `47581ba2b8ec8254b974d4aecf9280b7382bbf68`
+Previous manuscript commit: `32751207344a1e11684acefcebeaa4054f013bee`
+
+## 中文题名
+
+Garbit、Mustapha 与 Raschel 关于非奇异象限格路临界指数的猜想
 
 ## 中文题面
 
