@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0",
-      "source": {
-        "revision": "d96772d1532d872d83c123b732c19605d5bba54a",
-        "path": "README.md",
-        "sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6",
-        "authors": [
-          "Rodolphe Garbit",
-          "Slim Mustapha",
-          "Kilian Raschel"
-        ],
-        "locator": "Section 6.2, Conjecture 27 on printed page 34 and Table 3 on printed page 35.",
-        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and J. Duraj for asymptotic estimates in the interior-minimum case."
-      },
       "reading": {
         "en": {
           "statement": "Does every nonsingular quadrant step set with positive step weights satisfy the six-case critical-exponent classification in Conjecture 27 and Table 3?\n\nLet $P=(x^*,y^*)$ minimize the weighted step inventory $I$ on $[1,\\infty)^2$, and put $\\rho=I(P)$ and $(g_x,g_y)=\\nabla I(P)$. Let $(x_s,y_s)$ be the unique positive critical point of $I$. Set $p_1=\\pi/\\arccos(-c)$, with the covariance factor\n$$c=\\frac{I_{xy}(x_s,y_s)}{\\sqrt{I_{xx}(x_s,y_s)I_{yy}(x_s,y_s)}}.$$\nThe conjecture asserts $q_n\\asymp \\rho^n n^{-\\alpha}$ with the following values of $\\alpha$.\n\n- Balanced. If $P=(1,1)$ and both gradient coordinates vanish, then $\\alpha=p_1/2$.\n- Axial. If $P=(1,1)$ and one gradient coordinate is zero and the other is positive, then $\\alpha=1/2$.\n- Free. If $P=(1,1)$ and both gradient coordinates are positive, then $\\alpha=0$.\n- Transitional. If exactly one coordinate of $P$ equals $1$ and both gradient coordinates vanish, then $\\alpha=p_1/2+1$.\n- Directed. If exactly one coordinate of $P$ equals $1$ and one gradient coordinate is zero and the other is positive, then $\\alpha=3/2$.\n- Reluctant. If both coordinates of $P$ exceed $1$ and both gradient coordinates vanish, then $\\alpha=p_1+1$.\n\nHere $\\asymp$ means bounds above and below by positive constant multiples for all sufficiently large $n$. The constants may depend on the step set and its weights.",
@@ -37,7 +23,45 @@
           "title": "Garbit、Mustapha 与 Raschel 关于非奇异象限格路临界指数的猜想",
           "value": "此猜想检验步多项式最小点的位置及其梯度能否确定任意非奇异步集的格路总权重的多项式阶。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At the corner there are three permitted gradient patterns. On the open edges only the constrained coordinate can have a nonzero derivative. Interior minima have zero gradient. The sequence measures walks with arbitrary quadrant endpoint, and the bounds apply for all sufficiently large positive integers.",
+        "correspondence": {
+          "conclusion": "The six powers of length are one half of the cone exponent, one half, zero, one half of the cone exponent plus one, three halves, and the cone exponent plus one. The common expression for each exponential factor is the inventory at the constrained minimum.",
+          "correspondence": "The eventual two-sided order is the frozen reading of the growth scale in Table 3. The two points in the Lean statement are uniquely determined by strict convexity and coercivity in log coordinates. First-order optimality makes the disjunctive branches mutually exclusive and exhaustive, with every branch equivalent to its table cell.",
+          "definitions": "The finite support and weights define both the coefficient sum and the inventory. The positive critical point, normalized mixed Hessian entry and constrained minimum are the ones in Section 6.2.",
+          "hypotheses": "The stated condition on the step set is nonsingularity. Section 6.2 uses step weights, with central weights treated separately. The source contains no additional explicit nontriviality, first-step or interior-reachability premise for Conjecture 27.",
+          "reviewer": "site-review-l843BJ4xmjdob5G9RSP1fXD92zhuuGnqjBRO7Ljk_cY",
+          "scope": "This is the quadrant version explicitly presented as a specialization in section 6.2. Reference [22] lists Random walks with drift in cones as in preparation in 2016. The supplied source verifies the attribution and the 2017 restatement. Conjecture 29 restricts the same classification to central weights on the 19 small-step models with a finite nonzero orbit sum. Remark 28 and Theorem 1 identify partial results.",
+          "source_statement": "Conjecture 27 (Garbit, Mustapha and Raschel [22]), printed page 34 of arXiv:1609.05839v2. “Suppose that S is a non-singular step set. Then [t^n]Q(1, 1; t) has critical exponent defined by Table 3.” Table 3 is on printed page 35."
+        },
+        "dependencies": "arXiv:1609.05839v2, equations (1), (3), (7) and (39), the definition preceding Theorem 13, the inference on page 26, sections 6.2–6.3 on pages 33–36 and references [16], [22] and [23] on page 40. Remark 28 speaks to the exponential growth and the reluctant case through other work. Its text does not settle the full hypotheses of either external result.",
+        "domains": "Finite subsets of the integer plane, arbitrary positive real weights on support, natural lengths, initial vertex at the origin, endpoints anywhere in the closed lattice quadrant. Both inventory coordinates are positive and its constrained minimum is on the product of the two real rays starting at one.",
+        "evidence": {
+          "audit_sha256": "c52663529ad1ace3a0c985b9429a9a41ad8ac424e97d5a0a331790745a4066d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff3ac599e3a6c41105a871b1b2ed7cf630d00b1eabbab7c92bd23d7088a3ceff"
+        },
+        "nonvacuity": "The four cardinal steps support all six cases by varying the ratios of the positive and negative weights by axis. The literal quantifiers also admit the unit-weight triangle with steps (-1,2), (2,-1), and (-1,-1). Its origin-start count vanishes at every positive length, while the balanced prediction has rate three and exponent three halves.",
+        "preparer": "site-publication-d96772d1532d872d83c123b732c19605d5bba54a",
+        "reviewer": "site-review-l843BJ4xmjdob5G9RSP1fXD92zhuuGnqjBRO7Ljk_cY",
+        "source_sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6",
+        "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0"
+      },
+      "source": {
+        "authors": [
+          "Rodolphe Garbit",
+          "Slim Mustapha",
+          "Kilian Raschel"
+        ],
+        "locator": "Section 6.2, Conjecture 27 on printed page 34 and Table 3 on printed page 35.",
+        "path": "README.md",
+        "prior_credit": "Courtiel, Melczer, Mishna, and Raschel record the quadrant specialization and prove the centrally weighted Gouyou-Beauchamps case. Their Remark 28 credits Garbit and Raschel for the exponential growth result and J. Duraj for asymptotic estimates in the interior-minimum case.",
+        "revision": "d96772d1532d872d83c123b732c19605d5bba54a",
+        "sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6"
+      },
+      "state": "ready",
+      "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0"
     }
   }
 }
