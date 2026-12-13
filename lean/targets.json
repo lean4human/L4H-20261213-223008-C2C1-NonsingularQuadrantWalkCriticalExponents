@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "0b76982c7a19ec0fbae4ec4f486e783d2b11dfd31859adedbd40b1368dce76e0",
       "source": {
-        "revision": "32751207344a1e11684acefcebeaa4054f013bee",
+        "revision": "d96772d1532d872d83c123b732c19605d5bba54a",
         "path": "README.md",
-        "sha256": "a15887f47295e2da0923251f1cadf8a95371fd7323cdd6f7029199c286082e14",
+        "sha256": "533c2f14ea0b0495c936177f9505d0ef3c2cef8de83475a635d97c6061807bd6",
         "authors": [
           "Rodolphe Garbit",
           "Slim Mustapha",
